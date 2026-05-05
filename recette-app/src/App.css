@@ -5,14 +5,14 @@ body {
   color: #333;
 }
 
-h1 {
-  text-align: center;
-  margin-top: 20px;
-  color: #222;
-}
-
 .app-container {
   max-width: 900px;
   margin: auto;
   padding: 20px;
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #111827;
 }

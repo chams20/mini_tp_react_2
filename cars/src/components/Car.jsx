@@ -1,19 +1,17 @@
+import "./Car.css";
+
 function Car(props) {
   return (
-    <div style={{
-      backgroundColor: "#f4f4f4",
-      borderRadius: "10px",
-      padding: "15px",
-      margin: "10px",
-      boxShadow: "2px 2px 5px rgba(0,0,0,0.2)"
-    }}>
-      {/* children correspond ici à la marque de la voiture */}
-      <h2>{props.children}</h2>
+    <div className="car">
 
-      {/* Le composant reçoit des données via les props (ici la couleur) et les affiche */}
+      <h2>
+        <i className="bi bi-car-front-fill"></i> {props.children}
+      </h2>
+
       <p style={{ color: props.color }}>
-        Couleur : {props.color}
+        <i className="bi bi-palette"></i> {props.color}
       </p>
+
     </div>
   );
 }

@@ -1,23 +1,38 @@
 import "./IngredientSelector.css";
 
 function IngredientSelector(props) {
-  const ingredients = ["farine", "sucre", "oeufs", "sel", "lait", "eau"];
+  const ingredients = [
+    { name: "farine", icon: "bi bi-basket" },
+    { name: "sucre", icon: "bi bi-cup-hot" },
+    { name: "oeufs", icon: "bi bi-egg-fried" },
+    { name: "sel", icon: "bi bi-moisture" },
+    { name: "lait", icon: "bi bi-cup" },
+    { name: "eau", icon: "bi bi-droplet" }
+  ];
 
   return (
     <div className="selector">
       <h2>Choisissez vos ingrédients :</h2>
 
-      {ingredients.map((ingredient) => (
-        <label key={ingredient} className="ingredient">
-          <input
-            type="checkbox"
-            value={ingredient}
-            onChange={props.onIngredientChange}
-          />
-          <span className="checkmark"></span>
-          {ingredient}
-        </label>
-      ))}
+      <div className="grid">
+        {ingredients.map((ingredient) => (
+          <label key={ingredient.name} className="ingredient">
+            
+            <input
+              type="checkbox"
+              value={ingredient.name}
+              onChange={props.onIngredientChange}
+            />
+
+            <span className="checkmark"></span>
+
+            <i className={ingredient.icon}></i>
+
+            <span>{ingredient.name}</span>
+
+          </label>
+        ))}
+      </div>
     </div>
   );
 }

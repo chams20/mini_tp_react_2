@@ -1,4 +1,5 @@
 import Garage from "./components/Garage";
+import "bootstrap-icons/font/bootstrap-icons.css";
 
 function App() {
   return (

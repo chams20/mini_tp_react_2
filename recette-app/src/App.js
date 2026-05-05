@@ -1,4 +1,5 @@
 import './App.css';
+import "bootstrap-icons/font/bootstrap-icons.css";
 
 import React, { Component } from "react";
 import IngredientSelector from "./components/IngredientSelector";
@@ -39,7 +40,9 @@ class App extends Component {
   render() {
     return (
       <div className="app-container">
-        <h1>🍳 Recipe Generator</h1>
+        <h1>
+          <i className="bi bi-journal-text"></i> Recipe Generator
+        </h1>
 
         {/* sélection */}
         <IngredientSelector

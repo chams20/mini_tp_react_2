@@ -1,51 +1,65 @@
 import { useState } from "react";
 import Car from "./Car";
+import "./Garage.css";
 
 function Garage() {
-  // état qui contient la liste des voitures
   const [cars, setCars] = useState([
-    { brand: "Peugeot", color: "rouge" },
-    { brand: "Renault", color: "bleu" }
+    { brand: "Peugeot", color: "red" },
+    { brand: "Renault", color: "blue" }
   ]);
 
-  // états pour gérer les inputs du formulaire
   const [brand, setBrand] = useState("");
   const [color, setColor] = useState("");
 
-  // fonction pour ajouter une nouvelle voiture dans le state
   const addCar = () => {
+    if (!brand || !color) return;
+
     setCars([...cars, { brand, color }]);
     setBrand("");
     setColor("");
   };
 
   return (
-    <div>
-      <h1>Mon Garage</h1>
+    <div className="garage">
 
-      {/* input contrôlé pour la marque */}
-      <input
-        placeholder="Marque"
-        value={brand}
-        onChange={(e) => setBrand(e.target.value)}
-      />
+      <h1>
+        <i className="bi bi-garage"></i> Mon Garage
+      </h1>
 
-      {/* input contrôlé pour la couleur */}
-      <input
-        placeholder="Couleur"
-        value={color}
-        onChange={(e) => setColor(e.target.value)}
-      />
+      {/* FORM */}
+      <div className="form">
+        <div className="input-group">
+          <i className="bi bi-car-front"></i>
+          <input
+            placeholder="Marque"
+            value={brand}
+            onChange={(e) => setBrand(e.target.value)}
+          />
+        </div>
 
-      <button onClick={addCar}>Ajouter</button>
+        <div className="input-group">
+          <i className="bi bi-palette"></i>
+          <input
+            placeholder="Couleur"
+            value={color}
+            onChange={(e) => setColor(e.target.value)}
+          />
+        </div>
 
-      {/* On parcourt la liste des voitures avec map pour afficher un composant Car pour chacune */}
-      {/* On passe la couleur comme prop et la marque comme children */}
-      {cars.map((car, index) => (
-        <Car key={index} color={car.color}>
-          {car.brand}
-        </Car>
-      ))}
+        <button onClick={addCar}>
+          <i className="bi bi-plus-circle"></i> Ajouter
+        </button>
+      </div>
+
+      {/* LIST */}
+      <div className="cars">
+        {cars.map((car, index) => (
+          <Car key={index} color={car.color}>
+            {car.brand}
+          </Car>
+        ))}
+      </div>
+
     </div>
   );
 }
